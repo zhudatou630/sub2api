@@ -57,6 +57,8 @@ go test -mod=readonly ./internal/repository -run '^TestCalmClaudeIdentity' -coun
 
 The test requires an explicit loopback URL and creates/drops an isolated schema. Loopback is not proof a database is disposable: do not point it at a local production database, a production tunnel, or supply connection options that override the intended host. Synthetic accounts only; never use real tokens or conversation data.
 
+For upgrades, `scripts/calm/verify-upgrade.sh [old-ref]` (root, default `old-ref` = `calm`) runs everything unattended: it lists upstream changes that touch fork-patched files and new migrations, then, in a network-isolated namespace, runs the calm checks, full backend unit suite, frontend tests/build, embed build, and — on a disposable PostgreSQL unpacked from Debian packages — the identity contract (plain and race) plus the `TestCalmMigration*` fresh/upgrade rehearsal against the old ref's migrations. Skipped opt-in tests count as failures. It never contacts production.
+
 Before a release, also compile the full application and run broader gateway/regression tests. At the initial checkpoint, relevant unit/race and real PostgreSQL concurrency tests passed. The full repository unit suite had the same pre-existing `TestAliyunCaptchaVerifier_TransportError` failure on both upstream and patched sources; it was not hidden or modified to claim a green full suite.
 
 ## Building
