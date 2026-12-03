@@ -2,11 +2,12 @@
 
 ## Status and source
 
-Upgrade candidate on `update/v0.2.27`; not yet merged into `calm` or tagged. A future tag identifies source only: it publishes no image, and image publication and deployment remain separate operations.
+Merged into `calm` and tagged `calm-v0.2.27-identity.1`. The tag identifies source only: it publishes no image, and image publication and deployment remain separate operations.
 
 - Fork starting point: `736c09346` (`calm`, checkpoint `calm-v0.2.24-identity.2` plus documentation and the verification script).
 - Reviewed upstream tag: `v0.2.27`, peeled commit `4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5` (253 commits after `v0.2.24`, covering `v0.2.25`, `v0.2.26` and `v0.2.27`).
-- Integration branch: `update/v0.2.27`; upstream merged with `--no-ff`.
+- Integration branch: `update/v0.2.27`; upstream merged with `--no-ff`, then `calm` fast-forwarded.
+- The review itself performed no push, tag, CI publication or deployment. Merging, tagging and pushing were done afterwards as separate authorized steps; CI remains disabled at repository level.
 - Conflicts:
   - `backend/cmd/server/wire_gen.go`: `ProvideAccountUsageService` keeps the fork's `identityService` and adds upstream's new `opsService` argument. `wire diff ./cmd/server` (wire v0.7.0) reports no difference from generated output.
   - `README.md` keeps the fork version (upstream only changed sponsor entries); `README_CN.md` / `README_JA.md` stay deleted.
