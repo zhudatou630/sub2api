@@ -2,11 +2,11 @@
 
 ## Status and source
 
-Upgrade candidate only. Not merged into `calm`, tagged, pushed, published or deployed. The Gemini fallback guard is in `3116c50d6`. The full isolated rerun passed, and the post-fix review found no blocking regressions.
+Merged into `calm` and tagged `calm-v0.2.29-identity.1`. The tag identifies source only; it does not publish an image or deploy anything. The Gemini fallback guard is in `3116c50d6`. The full isolated rerun passed, and the post-fix review found no blocking regressions.
 
 - Fork starting point: `87b1706c5` (`calm`, checkpoint `calm-v0.2.27-identity.1`).
 - Reviewed upstream tag: `v0.2.29`, peeled commit `b0d97176144fddc6e860a011bb43e10397650165` (262 commits after `v0.2.27`, covering `v0.2.28` and `v0.2.29`).
-- Integration branch: `update/v0.2.29`; upstream merged with `--no-ff --no-commit`, then committed as `83d86ea13` after build and vet.
+- Integration branch: `update/v0.2.29`; upstream merged with `--no-ff --no-commit`, then committed as `83d86ea13` after build and vet. After the fix and review, `calm` fast-forwarded to `b9b9b2a1b` before the baseline documentation update.
 - Conflicts: upstream only removed two sponsor entries from each README. Kept the fork's Chinese `README.md`; `README_CN.md` and `README_JA.md` stay deleted. No code conflicts.
 - Pre-merge `go vet -tags unit` caught a one-argument `NewIdentityService` in `TestForwardAsChatCompletions_TopLevelAutoCache`. Service vet and that test passed on a clean export of `v0.2.29`. The merge supplies the fork's `calmStore()` for OAuth and an identity service with the same fixture for setup-token. Assertions are unchanged; no fork production code was changed to accommodate the test.
 
@@ -50,4 +50,4 @@ Pre-merge `go build ./...`, related-package `go vet -tags unit`, the cache-contr
 
 ## Limits
 
-Not validated: production routing/configuration, data volumes, lock waits, PostgreSQL 18, live providers or TLS handshakes, Docker image build, container integration, browser E2E and rollback. Upstream `backend/cmd/server/VERSION` is `0.2.29`; proposed source tag `calm-v0.2.29-identity.1` and explicit application version `0.2.29-calm.1` remain subject to approval. Deployment requires separate authorization.
+Not validated: production routing/configuration, data volumes, lock waits, PostgreSQL 18, live providers or TLS handshakes, Docker image build, container integration, browser E2E and rollback. Upstream `backend/cmd/server/VERSION` is `0.2.29`; builds from `calm-v0.2.29-identity.1` should explicitly set application version `0.2.29-calm.1`. Deployment requires separate authorization.
