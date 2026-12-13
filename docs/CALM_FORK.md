@@ -8,7 +8,7 @@
 - `calm`: maintained fork branch.
 - Current base: upstream release 0.2.27, commit `4f41f253f4422753ce7ba16f7ad7ab5d0bdf05e5` (see [the review report](CALM_V0.2.27_REVIEW.md)).
 - Current source checkpoint: `calm-v0.2.27-identity.1` (application version `0.2.27-calm.1`).
-- Upgrade candidate: upstream release 0.2.29, commit `b0d97176144fddc6e860a011bb43e10397650165`, branch `update/v0.2.29` (see [the review report](CALM_V0.2.29_REVIEW.md), including the cross-platform fallback risk); not yet merged into `calm` or tagged.
+- Upgrade candidate: upstream release 0.2.29, commit `b0d97176144fddc6e860a011bb43e10397650165`, branch `update/v0.2.29` (see [the review report](CALM_V0.2.29_REVIEW.md), including the Gemini fallback guard and its tests); not yet merged into `calm` or tagged.
 - Previous checkpoints: upstream 0.2.24 `5c2982a81b46e2142d0143d2f83c1ce9c4da1d24`, tags `calm-v0.2.24-identity.2` (application version `0.2.24-calm.2`) and `calm-v0.2.24-identity.1` (application version `0.2.24-calm.1`); upstream 0.2.22 `b0fa9f3e6eeab1968a53e1289b69daa4bb40ca2b`, tag `calm-v0.2.22-identity.1` (application version `0.2.22-calm.1`); upstream 0.2.21 `10ba8f9b4dc2e6023d4a9879ab77b21841babd10`, tag `calm-v0.2.21-identity.1` (application version `0.2.21-calm.1`).
 - Remotes: `origin` is this fork; `upstream` is the official repository.
 
