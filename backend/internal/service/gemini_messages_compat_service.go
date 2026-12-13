@@ -532,6 +532,10 @@ func (s *GeminiMessagesCompatService) HasAntigravityAccounts(ctx context.Context
 }
 
 func (s *GeminiMessagesCompatService) Forward(ctx context.Context, c *gin.Context, account *Account, body []byte) (*ForwardResult, error) {
+	// Cross-group fallback can change the selected platform after handler dispatch.
+	if account == nil || !account.IsGemini() {
+		return nil, s.writeClaudeError(c, http.StatusBadGateway, "api_error", "Incompatible Gemini upstream account")
+	}
 	beginUpstreamResponseModelObservation(c)
 	beginGeminiImageOutputObservation(c)
 	startTime := time.Now()
@@ -1103,6 +1107,12 @@ func isGeminiSignatureRelatedError(respBody []byte) bool {
 }
 
 func (s *GeminiMessagesCompatService) ForwardNative(ctx context.Context, c *gin.Context, account *Account, originalModel string, action string, stream bool, body []byte) (*ForwardResult, error) {
+	// Only an explicitly configured Antigravity relay may use a non-Gemini key here.
+	isRelay := account != nil && account.Platform == PlatformAntigravity &&
+		account.Type == AccountTypeAPIKey && account.GetGeminiBaseURL("") != ""
+	if account == nil || (!account.IsGemini() && !isRelay) {
+		return nil, s.writeGoogleError(c, http.StatusBadGateway, "Incompatible Gemini upstream account")
+	}
 	beginUpstreamResponseModelObservation(c)
 	beginGeminiImageOutputObservation(c)
 	startTime := time.Now()
